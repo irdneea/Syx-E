@@ -6,7 +6,7 @@
 
 *Vista conceptual de la V1 generada con ImageGen. La distribución final se definirá con las piezas reales.*
 
-[Plan completo](PLAN_SYX_E.md) · [BOM con precios y fotos](BOM_V1.md) · [Distribución de la PCB](PCB_V1.md) · [Construcción y pruebas](tasks/todo.md)
+[Plan completo](PLAN_SYX_E.md) · [BOM con precios y fotos](BOM_V1.md) · [Montaje de la PCB](MONTAJE_PCB_V1.md) · [Construcción y pruebas](tasks/todo.md)
 
 ## Qué estamos construyendo
 

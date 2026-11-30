@@ -65,4 +65,4 @@ Las miniaturas son fotos de fabricantes o distribuidores. Cuando el modelo propi
 
 El TCA9548A y los sensores de distancia corresponden a V2. La V1 se prueba en un circuito despejado y supervisado.
 
-[Distribución de la PCB](PCB_V1.md) · [Plan de Syx-E](PLAN_SYX_E.md) · [Circuito de referencia de los TB6612FNG](https://toshiba.semicon-storage.com/info/TB6612FNG_datasheet_en_20141001.pdf?did=10660) · [SparkFun INA228](https://www.sparkfun.com/sparkfun-current-sensor-ina228-qwiic.html)
+[Guía de montaje](MONTAJE_PCB_V1.md) · [Distribución de la PCB](PCB_V1.md) · [Plan de Syx-E](PLAN_SYX_E.md) · [Circuito de referencia de los TB6612FNG](https://toshiba.semicon-storage.com/info/TB6612FNG_datasheet_en_20141001.pdf?did=10660) · [SparkFun INA228](https://www.sparkfun.com/sparkfun-current-sensor-ina228-qwiic.html)

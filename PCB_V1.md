@@ -2,7 +2,7 @@
 
 La V1 usa una PCB portadora. Los módulos de control se montan sobre ella y los componentes repartidos por el chasis se conectan con arneses. La tabla define qué va en cada sitio. El pinout, las huellas y el ancho de las pistas se cierran con los módulos reales y las corrientes medidas.
 
-Ver [lista de componentes y cantidades](BOM_V1.md).
+Ver [lista de componentes y cantidades](BOM_V1.md) y [guía de montaje por referencia](MONTAJE_PCB_V1.md).
 
 ## Montaje directo en la PCB
 
