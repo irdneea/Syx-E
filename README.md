@@ -8,6 +8,8 @@
 
 [Plan completo](PLAN_SYX_E.md) · [BOM con precios y fotos](BOM_V1.md) · [Montaje de la PCB](MONTAJE_PCB_V1.md) · [Construcción y pruebas](tasks/todo.md)
 
+[Proyecto KiCad de la portadora V1-R1](hardware/v1-r1/README.md)
+
 ## Qué estamos construyendo
 
 Syx-E empieza como un prototipo de **25–30 cm** para piso liso. Sus cuatro ruedas mecanum le permitirán avanzar, desplazarse de lado o en diagonal manteniendo la orientación, y girar sobre su centro. La primera meta es completar un circuito autónomo de **20 m** con un tramo lateral. El presupuesto de la V1 tiene un tope de **S/400**, incluida la fabricación de la PCB y los materiales de impresión 3D.

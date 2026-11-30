@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "SyxE")(type "KiCad")(uri "${KIPRJMOD}/SyxE.pretty")(options "")(descr "Syx-E V1 module footprints")))
