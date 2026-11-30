@@ -24,17 +24,19 @@ El primer entorno es un circuito interior de 20 m sobre piso liso y firme. El te
 
 ## Arquitectura de V1
 
+La [distribución de la PCB V1](PCB_V1.md) define los módulos soldados y los conectores. La [BOM electrónica](BOM_V1.md) detalla cantidades y valores.
+
 **Mecánica.** Chasis de 25–30 cm con soportes de motor reemplazables, batería baja y centrada, cámara orientable y acceso al corte físico. Probar primero el conjunto motor–rueda en un soporte impreso. Mantener el sensor inferior a una altura que se pueda reproducir. Seleccionar dimensiones finales con los módulos y el pack reales.
 
-**Potencia.** La LiPo alimenta un fusible cercano al pack y un interruptor, con dos ramas en paralelo. La primera alimenta la Pi por USB‑C desde el Yahboom si se confirma su referencia y se dispone de cable de 5 A. La segunda usa un reductor dedicado para la entrada VM de los TB6612FNG, ajustado a la tensión comprobada de los TT. Verificar niveles de lógica, masa común y una sola fuente de alimentación para el ESP32. Incorporar monitoreo de tensión por celda y parada por batería baja. Cargar la LiPo con un cargador balanceador compatible. La PCB portadora se define después de medir arranque, temperatura y estabilidad de las dos ramas en banco.
+**Potencia.** La LiPo alimenta un fusible cercano al pack y un interruptor, con dos ramas en paralelo. El Yahboom alimenta VM de los TB6612FNG con su salida de 5 V verificada. Prever una fuente para la Pi en la otra rama. Si se evalúa compartir el Yahboom, medir la demanda simultánea y verificar los límites de sus salidas. Verificar niveles de lógica, masa común y una sola fuente de alimentación para el ESP32. Incorporar monitoreo de tensión por celda y parada por batería baja. Cargar la LiPo con un cargador balanceador compatible. La PCB portadora se define después de medir arranque, temperatura y estabilidad de las dos ramas en banco.
 
 **Medición energética desde V1.** Integrar un medidor bidireccional de corriente y voltaje en la rama de la LiPo, antes de la distribución a los consumos y de forma que también mida la corriente de carga por la ruta prevista. Un INA226 con shunt dimensionado es candidato. El ESP32 o un registrador dedicado acumula por separado Wh de entrada y salida, y guarda fecha, modo, voltaje y corriente. El registro debe cubrir marcha, espera, Pi apagada y recarga. Contabilizar el consumo del propio registrador. Validar contra un vatímetro de referencia, verificar el signo de la corriente en ambos sentidos y comprobar precisión suficiente tanto en espera como al arrancar los motores. Reservar espacio y conexión en la PCB desde el primer esquema.
 
-**Control local.** El ESP32 convierte velocidad longitudinal, lateral y angular en cuatro consignas de rueda. Ofrece modo manual para puesta en marcha y modo autónomo para recibir órdenes por USB serie desde la Pi. El estado al encender es detenido. La tracción se detiene si caducan las órdenes autónomas, se activa la parada física, la batería llega al límite definido o la cobertura de obstáculos es insuficiente para la maniobra. Si se montan encoders, pueden cerrar el lazo por rueda. El flujo óptico mide el desplazamiento del chasis y se evalúa por separado.
+**Control local.** El ESP32 convierte velocidad longitudinal, lateral y angular en cuatro consignas de rueda. Ofrece modo manual para puesta en marcha y modo autónomo para recibir órdenes por USB serie desde la Pi. El estado al encender es detenido. La tracción se detiene si caducan las órdenes autónomas, se activa la parada física, la batería llega al límite definido o se pierde la referencia necesaria para continuar la ruta. Si se montan encoders, pueden cerrar el lazo por rueda. El flujo óptico mide el desplazamiento del chasis y se evalúa por separado.
 
 **Navegación.** La Pi lee AprilTags colocados en posiciones conocidas para corregir la pose y generar consignas de avance, lateral y giro. Entre marcas, la estimación usa flujo óptico e IMU. Calibrar la cámara y su montaje, y comprobar que las marcas sigan visibles durante los desplazamientos laterales. Definir cuánto puede avanzar con la incertidumbre acumulada antes de detenerse por pérdida de referencia. La ruta sigue puntos de paso en un entorno conocido.
 
-**Detección de obstáculos.** Presupuestar sensores de distancia para las direcciones y giros del circuito. Montar y verificar la cobertura con obstáculos representativos de distintos tamaños y materiales. Cada maniobra requiere que el alcance confiable supere la distancia total de parada, incluida la latencia, más un margen. Una zona ciega obliga a limitar esa maniobra o mejorar el sensado.
+**Detección de obstáculos en V2.** La V1 se prueba en un circuito despejado y supervisado. En V2 se añaden los sensores de distancia. Evaluar el TCA9548A si se usan módulos I²C de dirección compartida. Montar y verificar la cobertura con obstáculos representativos de distintos tamaños y materiales. Cada maniobra requiere que el alcance confiable supere la distancia total de parada, incluida la latencia, más un margen. Una zona ciega obliga a limitar esa maniobra o mejorar el sensado.
 
 ## Construcción y criterios de aceptación
 
@@ -45,17 +47,17 @@ V0 es el primer hito de integración de la misma base física que se usa en V1.
 | 1 · Banco eléctrico y mecánico | Probar un TT con su rueda y comparar los cuatro amarillos a la misma tensión. Medir diámetro, rpm, corriente y encaje. | Seleccionar un juego compatible. Verificar que el reductor, módulo y conexiones admitan la carga medida. |
 | 2 · V0 manual | Probar salida de todos los motores, corte físico y pérdida de mando. Hacer tres pasadas de 1 m por sentido lateral y diagonal sobre marcas medibles. Ensayar giro y traslación con giro. | En el tramo de 1 m, hasta 5° de desviación de orientación y 10 cm de error final. Registrar velocidad, distancia de parada, corriente pico y Wh/km por maniobra. |
 | 3 · V1 integrada | Detectar la IMX708 con `rpicam-hello --list-cameras`, leer marcas y comparar pose con medición externa. Probar la parada por corte del enlace serie y el arranque simultáneo de motores mientras la Pi procesa video. | Alimentación estable sin reinicios ni avisos de baja tensión en el ensayo, y parada reproducible ante pérdida de consignas. Cerrar el esquema y la PCB al validar módulos y conectores. |
-| 4 · V1 autónoma | Ejecutar diez recorridos de 20 m con un tramo lateral y ensayar obstáculos imprevistos, pérdida de referencia visual y pérdida de datos de distancia en pruebas controladas. | Completar al menos 8 de 10 recorridos sin intervención, con cero contactos en los diez. Registrar tiempo, velocidad, paradas y consumo. Confirmar la respuesta de parada en los ensayos de fallo. |
+| 4 · V1 autónoma | Ejecutar diez recorridos de 20 m con un tramo lateral en un circuito despejado y supervisado. Ensayar pérdida de referencia visual y de órdenes por serie. | Completar al menos 8 de 10 recorridos sin intervención, con cero contactos en los diez. Registrar tiempo, velocidad, paradas y consumo. Confirmar la respuesta de parada en los ensayos de fallo. |
 | 5 · V1 energía | Contrastar lecturas de carga y descarga con el vatímetro de referencia y registrar un ciclo de 24 h con marcha, espera y recarga. | Obtener un registro de Wh de entrada y salida sin tramos sin medir, incluso con la Pi apagada. Usar el consumo medido para dimensionar V2. |
 
-Iniciar la marcha autónoma a **0,2–0,3 m/s**, siempre que la cobertura y el frenado medidos lo permitan. La velocidad alcanzable con los TT se determinará bajo carga. **1 m/s longitudinal** es una meta posterior de rendimiento. Con 200 rpm y mecanum de 60 mm, la referencia geométrica es aproximadamente 0,63 m/s antes de las pérdidas y la reducción de velocidad bajo carga. Las rpm y el diámetro del inventario siguen pendientes de medición.
+Iniciar la marcha autónoma a **0,2–0,3 m/s**, siempre que el frenado medido y el espacio libre lo permitan. La velocidad alcanzable con los TT se determinará bajo carga. **1 m/s longitudinal** es una meta posterior de rendimiento. Con 200 rpm y mecanum de 60 mm, la referencia geométrica es aproximadamente 0,63 m/s antes de las pérdidas y la reducción de velocidad bajo carga. Las rpm y el diámetro del inventario siguen pendientes de medición.
 
 ## Presupuesto de V1
 
 | Partida por adquirir si hace falta | Reserva |
 | --- | ---: |
 | Regulación, protección y medidor bidireccional de Wh | S/60 provisionales. Usar parte del saldo si la cotización supera esta partida. |
-| Sensores de obstáculos | S/35 |
+| Reserva para pasivos y arneses | S/35 |
 | Fabricación de PCB portadora y conectores | S/45 |
 | Filamento | S/20 |
 | Fijaciones y cableado | S/20 |
