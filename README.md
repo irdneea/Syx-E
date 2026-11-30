@@ -8,7 +8,7 @@
 
 [Plan completo](PLAN_SYX_E.md) · [BOM con precios y fotos](BOM_V1.md) · [Montaje de la PCB](MONTAJE_PCB_V1.md) · [Construcción y pruebas](tasks/todo.md)
 
-[Proyecto KiCad de la portadora V1-R1](hardware/v1-r1/README.md) · [ZIP para importar en EasyEDA](hardware/v1-r1/SyxE_V1_R1_EasyEDA.zip)
+[Portadora V1-R1](hardware/v1-r1/README.md) · [Proyecto KiCad en ZIP](hardware/v1-r1/SyxE_V1_R1_KiCad.zip) · [PCB para EasyEDA Standard](hardware/v1-r1/PCB_SyxE_V1_R1_EasyEDA_STD.json)
 
 ## Qué estamos construyendo
 

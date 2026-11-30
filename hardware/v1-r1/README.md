@@ -5,7 +5,8 @@
 | Archivo | Uso |
 | --- | --- |
 | [Proyecto KiCad](SyxE_V1_R1.kicad_pro) · [PCB](SyxE_V1_R1.kicad_pcb) | Diseño editable en KiCad 10 con biblioteca local. |
-| [ZIP para importar en EasyEDA](SyxE_V1_R1_EasyEDA.zip) | Archivo de proyecto KiCad con la PCB, el esquemático, los símbolos y las huellas locales. |
+| [ZIP del proyecto KiCad](SyxE_V1_R1_KiCad.zip) | PCB, esquemático, símbolos y huellas locales. |
+| [PCB en JSON para EasyEDA Standard](PCB_SyxE_V1_R1_EasyEDA_STD.json) | PCB convertida. El esquemático está disponible en el proyecto KiCad. |
 | [Esquemático KiCad](SyxE_V1_R1.kicad_sch) · [PDF](SyxE_V1_R1_esquematico.pdf) | Redes, GPIO y opciones de montaje. |
 | [Vista ensamblada](SyxE_V1_R1_ensamblada.png) · [Frente](SyxE_V1_R1_frente.png) · [Reverso](SyxE_V1_R1_reverso.png) | Vistas de KiCad con los módulos y las referencias de la cara inferior. |
 | [Ensamble STEP](SyxE_V1_R1_ensamblada.step) · [GLB](SyxE_V1_R1_ensamblada.glb) · [Modelos individuales](modelos_3d/README.md) | Geometría para revisar el montaje en un CAD o en el visor 3D de KiCad. |
@@ -13,11 +14,11 @@
 | [Plano SMD del reverso](SyxE_V1_R1_montaje_SMD_reverso.pdf) · [Tabla de montaje SMD](MONTAJE_SMD_R1.md) | Ubicación, valores y estados de montaje. |
 | [Gerbers y taladros de revisión](SyxE_V1_R1_Gerbers_REVISION.zip) | Inspección de capas. Confirmar el ajuste de los módulos antes de pedir la placa. |
 
-## Importar en EasyEDA
+## Importar la PCB en EasyEDA Standard
 
-En EasyEDA Pro selecciona **Importar KiCad** en la pantalla de inicio y carga el ZIP completo. En EasyEDA Standard usa **Archivo → Importar → KiCad**. El ZIP se generó con **Archivar proyecto** de KiCad 10 y se verificó tras extraerlo. [Guía de EasyEDA Pro](https://prodocs.easyeda.com/en/import-export/import-kicad/) · [Guía de EasyEDA Standard](https://docs.easyeda.com/en/Import/Import-KiCAD/)
+Abrir el JSON con **Archivo → Abrir → EasyEDA**. El JSON se generó con [kicad2easyeda 0.1.0](https://github.com/hanzamzamy/kicad2easyeda), licencia GPL-3.0 o posterior. La reimportación con KiCad conservó las 50 huellas, 197 pads, 456 pistas y arcos, 22 vías, 2 zonas y 62 redes.
 
-La conversión queda por comprobar en EasyEDA. Su importador vuelve a generar los planos de cobre. Tras abrir el diseño, revisa la zona de antena, los planos de masa, las dos hileras alternativas del ESP32 y las cruces de serigrafía. Los modelos 3D se distribuyen aparte como [archivos mecánicos STEP](modelos_3d/README.md). [Importación de modelos 3D en EasyEDA Standard](https://docs.easyeda.com/en/PCBLib/PCB-3DLib-Import/)
+La apertura y la revisión del diseño en EasyEDA quedan pendientes. El conversor reporta nueve pads SMD con aberturas de pasta adicionales y conserva solo la prohibición de relleno de cobre de la zona de antena. Revisar esas aberturas, restablecer las restricciones de pistas y vías de la antena y comprobar planos, huellas y redes antes de fabricar. Los modelos 3D están disponibles como [archivos STEP](modelos_3d/README.md).
 
 ## Medidas y referencia de la IMU
 
