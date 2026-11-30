@@ -599,7 +599,7 @@
 			(uuid "72b2f95a-fdec-4176-97a0-48143ced1977")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1014,7 +1014,7 @@
 			(uuid "4835d4ca-4a27-4566-8757-f71fdab94507")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1713,7 +1713,7 @@
 			(uuid "1ad7a90a-dba5-4be1-b13a-e39bed263e81")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1943,6 +1943,17 @@
 			(uuid "29c8d718-b885-42be-8363-5329bfc9db53")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/modelos_3d/TB6612FNG_SparkFun_v11.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 		(layer "F.Cu")
@@ -2347,7 +2358,7 @@
 			(uuid "79111ed1-f060-47ec-a607-8dff054e9d0b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2762,7 +2773,7 @@
 			(uuid "2c780217-1f38-41f8-880f-751d03d740c9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2907,6 +2918,17 @@
 			(uuid "0ad21b36-a40a-4ff6-9aee-bfe702166afb")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/modelos_3d/INA228_SparkFun_SEN31438.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 		(layer "F.Cu")
@@ -4654,6 +4676,17 @@
 			(uuid "7eea7561-31d1-4d89-8b6a-c1b3cc3d6f61")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/modelos_3d/LSM9DS1_Blue_33x20p32.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_2.7mm"
 		(layer "F.Cu")
@@ -5167,7 +5200,7 @@
 			(uuid "35a83caf-0ffc-446b-8b6c-1da98acd71c5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5582,7 +5615,7 @@
 			(uuid "39bc56b8-e4d9-4941-a72f-849d2c363a7b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6741,6 +6774,17 @@
 			(uuid "ef3d2103-fd8d-4234-92ce-e438efc8b25c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/modelos_3d/ESP32_S3_DevKitC_44.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "SyxE:TerminalBlock_MX126_2p_P5_Side"
 		(layer "F.Cu")
@@ -7145,7 +7189,7 @@
 			(uuid "23f686f7-a754-45fb-ae19-288d699873f4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7560,7 +7604,7 @@
 			(uuid "888ae91d-0df1-4ab5-934c-151ab03de419")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7790,6 +7834,17 @@
 			(uuid "6e279b21-fdd7-4f84-97dc-7d9ef27c92e2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/modelos_3d/TB6612FNG_SparkFun_v11.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 		(layer "F.Cu")
@@ -8194,7 +8249,7 @@
 			(uuid "1944a0a5-d0dc-48b0-ba10-33cfac99aeaa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock.3dshapes/TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm.step"
+		(model "${KIPRJMOD}/modelos_3d/TerminalBlock_MX126_2p_P5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12136,6 +12191,46 @@
 		)
 	)
 	(gr_line
+		(start 73.9 68.5)
+		(end 76.1 68.5)
+		(stroke
+			(width 0.18)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "e9ac5d15-326c-4bdf-90f5-542980bc981d")
+	)
+	(gr_line
+		(start 75 67.4)
+		(end 75 69.6)
+		(stroke
+			(width 0.18)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "a7591ea1-cf9c-4f61-b8d4-ed89afa1a6ee")
+	)
+	(gr_line
+		(start 100.280001 80.54)
+		(end 102.480001 80.54)
+		(stroke
+			(width 0.18)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "bf77ca63-81d4-4342-a523-94211f2bc1f9")
+	)
+	(gr_line
+		(start 101.380001 79.44)
+		(end 101.380001 81.64)
+		(stroke
+			(width 0.18)
+			(type default)
+		)
+		(layer "B.SilkS")
+		(uuid "1ee1a2fa-84fb-4067-bbb1-91b8eae5b6e5")
+	)
+	(gr_line
 		(start 30 30)
 		(end 120 30)
 		(stroke
@@ -12382,6 +12477,30 @@
 				(size 1.2 1.2)
 				(thickness 0.14)
 			)
+		)
+	)
+	(gr_text "CTR PCB"
+		(at 75 70.7 0)
+		(layer "B.SilkS")
+		(uuid "054fd873-d914-4aa8-8545-57d417b896f9")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "IMU"
+		(at 101.38 78.34 0)
+		(layer "B.SilkS")
+		(uuid "92b51b86-0cb5-46cc-b1ad-d7189e3a1d28")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.15)
+			)
+			(justify mirror)
 		)
 	)
 	(segment

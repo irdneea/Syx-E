@@ -1,15 +1,40 @@
 # Syx-E V1 · Portadora R1
 
-**90 × 77 mm, dos capas.** La R1 monta el ESP32-S3 N16R8, dos TB6612FNG, el LSM9DS1 azul y el medidor bidireccional INA228 sobre la portadora. La Pi 5, el Yahboom, los motores, el flujo óptico y la batería se conectan por arnés.
+**90 × 77 × 1,6 mm, dos capas.** La R1 monta el ESP32-S3 N16R8, dos TB6612FNG, el LSM9DS1 azul y el medidor bidireccional INA228 sobre la portadora. La Pi 5, el Yahboom, los motores, el flujo óptico y la batería se conectan por arnés.
 
 | Archivo | Uso |
 | --- | --- |
 | [Proyecto KiCad](SyxE_V1_R1.kicad_pro) · [PCB](SyxE_V1_R1.kicad_pcb) | Diseño editable en KiCad 10 con biblioteca local. |
+| [ZIP para importar en EasyEDA](SyxE_V1_R1_EasyEDA.zip) | Archivo de proyecto KiCad con la PCB, el esquemático, los símbolos y las huellas locales. |
 | [Esquemático KiCad](SyxE_V1_R1.kicad_sch) · [PDF](SyxE_V1_R1_esquematico.pdf) | Redes, GPIO y opciones de montaje. |
-| [Frente](SyxE_V1_R1_frente.png) · [Reverso](SyxE_V1_R1_reverso.png) | Vistas de la portadora. Los módulos con huella local aparecen sin su cuerpo 3D. |
+| [Vista ensamblada](SyxE_V1_R1_ensamblada.png) · [Frente](SyxE_V1_R1_frente.png) · [Reverso](SyxE_V1_R1_reverso.png) | Vistas de KiCad con los módulos y las referencias de la cara inferior. |
+| [Ensamble STEP](SyxE_V1_R1_ensamblada.step) · [GLB](SyxE_V1_R1_ensamblada.glb) · [Modelos individuales](modelos_3d/README.md) | Geometría para revisar el montaje en un CAD o en el visor 3D de KiCad. |
 | [Plantilla 1:1](SyxE_V1_R1_plantilla_1a1.pdf) | Imprimir al 100 % y comprobar que el contorno mide 90 × 77 mm antes de presentar las piezas. |
 | [Plano SMD del reverso](SyxE_V1_R1_montaje_SMD_reverso.pdf) · [Tabla de montaje SMD](MONTAJE_SMD_R1.md) | Ubicación, valores y estados de montaje. |
 | [Gerbers y taladros de revisión](SyxE_V1_R1_Gerbers_REVISION.zip) | Inspección de capas. Confirmar el ajuste de los módulos antes de pedir la placa. |
+
+## Importar en EasyEDA
+
+En EasyEDA Pro selecciona **Importar KiCad** en la pantalla de inicio y carga el ZIP completo. En EasyEDA Standard usa **Archivo → Importar → KiCad**. El ZIP se generó con **Archivar proyecto** de KiCad 10 y se verificó tras extraerlo. [Guía de EasyEDA Pro](https://prodocs.easyeda.com/en/import-export/import-kicad/) · [Guía de EasyEDA Standard](https://docs.easyeda.com/en/Import/Import-KiCAD/)
+
+La conversión queda por comprobar en EasyEDA. Su importador vuelve a generar los planos de cobre. Tras abrir el diseño, revisa la zona de antena, los planos de masa, las dos hileras alternativas del ESP32 y las cruces de serigrafía. Los modelos 3D se distribuyen aparte como [archivos mecánicos STEP](modelos_3d/README.md). [Importación de modelos 3D en EasyEDA Standard](https://docs.easyeda.com/en/PCBLib/PCB-3DLib-Import/)
+
+## Medidas y referencia de la IMU
+
+Las coordenadas se toman desde la esquina superior izquierda de la PCB vista por el frente, con X hacia la derecha e Y hacia abajo. En el reverso se ven en espejo.
+
+| Referencia | Medida |
+| --- | --- |
+| Contorno de la PCB | 90,00 × 77,00 mm, espesor nominal de 1,60 mm |
+| Envolvente del ensamble STEP | 92,04 × 80,15 × 16,40 mm, con borneras, antena y pines representados. Reservar espacio adicional para los cables. |
+| Centro geométrico de la PCB, cruz `CTR PCB` | X = 45,00 mm, Y = 38,50 mm |
+| Centro del encapsulado LSM9DS1, cruz `IMU` | X = 71,38 mm, Y = 50,54 mm para el módulo azul de referencia |
+| Desplazamiento del chip desde el centro de la PCB | ΔX = +26,38 mm, ΔY = +12,04 mm. Distancia de 29,00 mm. |
+| Centros de los taladros de fijación M2,5 | H101 (3,50; 3,50), H102 (86,40; 3,50), H103 (3,40; 73,50) y H104 (86,00; 64,30) mm. |
+
+Ambas cruces están en serigrafía inferior. Sirven para alinear y medir sin perforar debajo del sensor. Verificar que el encapsulado del módulo físico coincide con la foto y el CAD de referencia antes de usar las cotas en el chasis. [CAD del LSM9DS1 azul](https://github.com/adafruit/Adafruit-LSM9DS1-Breakout-PCB/blob/master/Adafruit%20LSM9DS1%20Rev%20A.brd)
+
+Para odometría interesa el centro de giro que definas en el chasis. Si se puede elegir la posición de la portadora, alinear la cruz `IMU` con ese centro reduce la aceleración que introduce el giro. Si queda desplazada, medir el vector desde el centro de giro hasta la IMU para poder compensarlo en software. El giro de un chasis rígido tiene la misma velocidad angular en toda la placa. [Calibración del brazo de palanca en una IMU](https://www.mdpi.com/1424-8220/15/8/18443)
 
 ## Módulos soldados
 
