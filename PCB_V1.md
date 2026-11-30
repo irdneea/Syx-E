@@ -13,7 +13,7 @@ Ver [lista de componentes y cantidades](BOM_V1.md).
 | IMU | Soldar el módulo, con la serigrafía de ejes visible. Montar rígido al chasis, cerca del centro en lo posible, y lejos del reductor, las salidas de motor y los cables de corriente. Si se usa magnetómetro, verificar interferencia con motores energizados antes de usarlo como referencia. |
 | Monitor de energía | SparkFun INA228 con shunt integrado de 10 mΩ como candidato. Medir el pico de arranque y el consumo continuo antes de confirmar el módulo. Si se integra un shunt externo, llevar dos pistas Kelvin separadas del recorrido de potencia. El registrador conserva Wh de carga y descarga con la Pi apagada y contabiliza su propio consumo. |
 | Regulación de motores y lógica | El Yahboom es el buck de motores y entrega VM por cable. El ESP32 DevKit recibe 5 V de una fuente disponible que siga activa con la Pi apagada. Su regulador interno genera los 3,3 V de lógica. Si la fuente existente cumple, basta una entrada de 5 V en la portadora. |
-| Pasivos y servicios | Desacoplo, resistencias, adaptación de niveles, LED de estado, puntos de prueba y conectores soldados. Probar primero con fuente limitada en corriente. Para el montaje con LiPo, prever el fusible principal en el arnés cerca del pack. |
+| Pasivos y servicios | Desacoplo, resistencias, adaptación de niveles, LED de estado, puntos de prueba y conectores soldados. Probar primero con fuente limitada en corriente. |
 
 ## Conectado por arnés
 
@@ -26,9 +26,10 @@ Ver [lista de componentes y cantidades](BOM_V1.md).
 | Cuatro motores TT | Cuatro borneras fijas de tornillo de dos polos. Rotular delantero izquierdo, delantero derecho, trasero izquierdo y trasero derecho. Prever conectores de señal separados si se incorporan encoders. |
 | Flujo óptico | Conector con retención. Fijar tensión, tierra y señales según modelo. Por su montaje hacia el piso, validar altura y longitud del arnés antes de cerrar mecánica y pinout. |
 
-| Corte físico | Interruptor accesible desde el chasis. En banco, dejar accesible la desconexión física de la fuente y probar la parada por STBY. El interruptor adicional que corta solo VM es opcional y permite mantener activo el registro. |
 
 Usar borneras fijas de tornillo para motores y potencia en la PCB, dimensionadas con la corriente medida. Rotular polaridad, sujetar los arneses al chasis y usar punteras crimpadas en conductores flexibles si la bornera las admite. Reservar los headers pequeños para señal o alimentación de sensores acorde con sus especificaciones.
+
+En banco, usar una fuente con límite de corriente y acceso a su desconexión. Comprobar la parada por STBY y verificar la protección del pack antes de las pruebas con LiPo.
 
 ## Antes de dibujar las huellas
 

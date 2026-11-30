@@ -3,7 +3,7 @@
 ## V0 · Base omnidireccional
 
 - [ ] **1. Fijar misión e inventario.** Medir el circuito disponible y registrar superficie final, pendiente, obstáculos, carga útil, piezas y presupuesto. Adoptar mecanum para el prototipo si se ensaya sobre piso liso.
-- [ ] **2. Dimensionar y montar la base.** Depende de 1. Registrar masa, diámetro de rueda, rpm bajo carga y capacidad de corriente. Con ruedas elevadas, comprobar orientación de rodillos, sentido de los cuatro motores, respuesta de encoders, corte físico y parada por pérdida de mando.
+- [ ] **2. Dimensionar y montar la base.** Depende de 1. Registrar masa, diámetro de rueda, rpm bajo carga y capacidad de corriente. Con ruedas elevadas, comprobar orientación de rodillos, sentido de los cuatro motores, respuesta de encoders si se incorporan, parada por STBY y parada por pérdida de mando.
 - [ ] **3. Validar movimiento y velocidad.** Depende de 2. Verificar traslación lateral y diagonal en ambos sentidos, giro y traslación combinada con giro. Cronometrar tres pasadas por dirección y velocidad objetivo. Medir la distancia total de parada, deriva, corriente pico y Wh/km, incluyendo la peor superficie disponible.
 
 **Punto de control.** Los desplazamientos laterales y diagonales cumplen las tolerancias del plan, y el rover alcanza las velocidades de referencia dentro de una distancia de parada compatible con el área de prueba.
